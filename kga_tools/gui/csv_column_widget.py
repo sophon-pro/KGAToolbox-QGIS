@@ -11,6 +11,7 @@ so scripts, the Python console and the modeller are unaffected.
 import csv
 
 from qgis.PyQt.QtWidgets import QComboBox
+from processing.gui.wrappers import WidgetWrapper
 
 # Header names that identify each coordinate column (lower case).
 COLUMN_ALIASES = {
@@ -55,7 +56,7 @@ def column_wrapper_class():
     if _WRAPPER is not None:
         return _WRAPPER
 
-    from processing.gui.wrappers import WidgetWrapper
+    from qgis.gui import QgsAbstractProcessingParameterWidgetWrapper
 
     class CsvColumnWidgetWrapper(WidgetWrapper):
         """Editable combo of the CSV's header names, tied to a file parameter."""

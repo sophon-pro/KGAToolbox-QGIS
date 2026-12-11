@@ -1156,7 +1156,8 @@ class AttributeBubbleManager(QObject):
                 if w.metaObject().className() == ATTRIBUTE_CLASS:
                     add(w)
                 elif isinstance(w, QDockWidget):
-                    if w.widget() is not None and w.widget().metaObject().className() == ATTRIBUTE_CLASS:
+                    inner = w.widget() if callable(getattr(w, "widget", None)) else getattr(w, "widget", None)
+                    if inner is not None and inner.metaObject().className() == ATTRIBUTE_CLASS:
                         add(w.widget())
                 elif isinstance(w, QDialog):
                     # QGIS 3.44 opens an undocked table inside a plain QDialog window. children(), not
